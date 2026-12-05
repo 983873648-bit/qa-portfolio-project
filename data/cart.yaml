@@ -1,0 +1,36 @@
+# 购物车模块用例：新增购物车（业务链路）
+- case_name: 创建购物车成功
+  method: POST
+  path: /carts/add
+  json:
+    userId: 1
+    products:
+      - id: 1
+        quantity: 2
+  expect_status: 201
+  expect_field:
+    expression: "$.products[0].quantity"
+    value: 2
+  extract:
+    cart_id: "$.id"
+  db_check:
+    entity_id: 1
+    field_name: quantity
+    expression: "$.products[0].quantity"
+
+- case_name: 查询购物车列表
+  method: GET
+  path: /carts
+  params:
+    limit: 3
+  expect_status: 200
+  schema: cart_list
+
+- case_name: 创建购物车空商品列表边界
+  method: POST
+  path: /carts/add
+  json:
+    userId: 1
+    products: []
+  expect_status: 400
+  expect_contains: products can not be empty

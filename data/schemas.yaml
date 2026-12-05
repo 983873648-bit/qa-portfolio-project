@@ -1,0 +1,27 @@
+# JSON Schema 契约：校验响应结构（范本的"契约校验"能力）
+product_list:
+  type: object
+  required: [products, total, skip, limit]
+  properties:
+    products:
+      type: array
+      items:
+        type: object
+        required: [id, title, price]
+        properties:
+          id: {type: integer}
+          title: {type: string}
+          price: {type: number}
+
+cart_list:
+  type: object
+  required: [carts, total, skip, limit]
+  properties:
+    carts:
+      type: array
+      items:
+        type: object
+        required: [id, products]
+        properties:
+          id: {type: integer}
+          products: {type: array}

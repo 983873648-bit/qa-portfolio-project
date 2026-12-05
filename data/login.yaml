@@ -1,0 +1,38 @@
+# 登录模块用例：正常 + 异常 + 边界
+- case_name: 登录成功获取accessToken
+  method: POST
+  path: /auth/login
+  json:
+    username: emilys
+    password: emilyspass
+  expect_status: 200
+  expect_field:
+    expression: "$.username"
+    value: emilys
+  extract:
+    access_token: "$..accessToken"
+
+- case_name: 错误密码登录失败
+  method: POST
+  path: /auth/login
+  json:
+    username: emilys
+    password: wrongpassword
+  expect_status: 400
+  expect_contains: Invalid credentials
+
+- case_name: 缺少密码登录失败
+  method: POST
+  path: /auth/login
+  json:
+    username: emilys
+  expect_status: 400
+  expect_contains: Username and password required
+
+- case_name: 空用户名边界场景
+  method: POST
+  path: /auth/login
+  json:
+    username: ""
+    password: emilyspass
+  expect_status: 400

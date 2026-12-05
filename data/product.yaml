@@ -1,0 +1,62 @@
+# 商品模块用例：列表/详情/搜索/不存在
+- case_name: 查询商品列表第一页
+  method: GET
+  path: /products
+  params:
+    limit: 5
+  expect_status: 200
+  expect_field:
+    expression: "$.products[0].id"
+    value: 1
+  schema: product_list
+  db_check:
+    entity_id: 1
+    field_name: title
+    expression: "$.products[0].title"
+
+- case_name: 查询商品详情id=1
+  method: GET
+  path: /products/1
+  expect_status: 200
+  expect_field:
+    expression: "$.title"
+    value: Essence Mascara Lash Princess
+  extract:
+    product_id: "$.id"
+
+- case_name: 查询不存在商品返回404
+  method: GET
+  path: /products/99999
+  expect_status: 404
+  expect_contains: not found
+
+- case_name: 搜索商品关键词phone
+  method: GET
+  path: /products/search
+  params:
+    q: phone
+  expect_status: 200
+  expect_field:
+    expression: "$.products[0].title"
+    value: Apple AirPods Max Silver
+
+- case_name: 商品列表分页limit=1边界
+  method: GET
+  path: /products
+  params:
+    limit: 1
+  expect_status: 200
+  expect_field:
+    expression: "$.products[0].id"
+    value: 1
+- case_name: 我加的用例-商品列表limit=3
+  method: GET
+  path: /products
+  params:
+    limit: 3
+  expect_status: 200
+  expect_field:
+    expression: "$.products[0].id"
+    value: 1
+
+
